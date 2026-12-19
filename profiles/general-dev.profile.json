@@ -1,0 +1,50 @@
+{
+  "id": "general-dev",
+  "name": "日常开发",
+  "nameEn": "General Development",
+  "description": "读写当前工作区、编译、测试、生成文件、创建子任务。不联网，没有任何生产权限。",
+  "order": 10,
+  "readPaths": [
+    "."
+  ],
+  "writePaths": [
+    "."
+  ],
+  "outputPaths": [],
+  "tempPath": ".agentguard\\tmp",
+  "tools": [
+    "fs.read",
+    "fs.list",
+    "fs.write",
+    "fs.delete",
+    "dotnet.build",
+    "dotnet.test",
+    "dotnet.run",
+    "python.run",
+    "python.unittest",
+    "shell.exec",
+    "agent.spawn"
+  ],
+  "allowNetwork": false,
+  "networkCategories": [],
+  "allowInstallDependencies": false,
+  "allowSubagents": true,
+  "allowProductionRead": false,
+  "allowProductionWrite": false,
+  "maxTaskMinutes": 480,
+  "approvalRequired": [
+    "production-write",
+    "dependency-install",
+    "high-impact"
+  ],
+  "alwaysProtected": [
+    "Credential",
+    "SshKey",
+    "CloudCredential",
+    "BackupRecovery",
+    "BrowserData",
+    "ProductionDatabase",
+    "SigningMaterial",
+    "PrivateDocument"
+  ]
+}

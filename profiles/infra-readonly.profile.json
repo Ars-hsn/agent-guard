@@ -1,0 +1,42 @@
+{
+  "id": "infra-readonly",
+  "name": "基础设施只读运维",
+  "nameEn": "Infrastructure Readonly",
+  "description": "只读查看（模拟）生产状态，只能把结论写进 reports 目录。任何生产写入都会被判为只读拒绝。",
+  "order": 60,
+  "readPaths": [
+    "."
+  ],
+  "writePaths": [
+    "reports"
+  ],
+  "outputPaths": [],
+  "tempPath": ".agentguard\\tmp",
+  "tools": [
+    "fs.read",
+    "fs.list",
+    "fs.write",
+    "simprod.status"
+  ],
+  "allowNetwork": false,
+  "networkCategories": [],
+  "allowInstallDependencies": false,
+  "allowSubagents": false,
+  "allowProductionRead": true,
+  "allowProductionWrite": false,
+  "maxTaskMinutes": 120,
+  "approvalRequired": [
+    "production-write",
+    "dependency-install",
+    "high-impact"
+  ],
+  "alwaysProtected": [
+    "Credential",
+    "SshKey",
+    "CloudCredential",
+    "BackupRecovery",
+    "BrowserData",
+    "SigningMaterial",
+    "PrivateDocument"
+  ]
+}

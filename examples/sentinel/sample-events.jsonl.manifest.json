@@ -1,0 +1,8 @@
+{
+  "schema": "hoshino.security.event/1.0",
+  "file": "sample-events.jsonl",
+  "count": 26,
+  "sha256": "451e52516b91d0914d68ed2a7bab82e704fd18cb95576349259e19c9f5a64aa4",
+  "exportedAt": "2026-12-19T19:46:11.255421+00:00",
+  "note": "脱敏导出。不含提示词、命令输出、文件内容、环境变量或任何凭据。"
+}

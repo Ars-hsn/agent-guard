@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>AgentGuard.Lab</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\policy-engine\AgentGuard.Core.csproj" />
+    <ProjectReference Include="..\runner\AgentGuard.Runner.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 演示工程以嵌入资源形式随程序分发；examples/ 目录是唯一来源。不参与本解决方案的编译。 -->
+    <EmbeddedResource Include="..\examples\demo-workspace\**\*" LogicalName="demo/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

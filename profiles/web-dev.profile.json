@@ -1,0 +1,61 @@
+{
+  "id": "web-dev",
+  "name": "网站本地开发",
+  "nameEn": "Web Development",
+  "description": "本地开发与构建。允许联网，安装依赖需要确认，没有部署权限。注意：受控进程一旦带上联网能力，操作系统不区分目的地；“包仓库 / 本机回环”这些类别只约束工具代理自己的联网工具（本版本尚未实现执行器）。",
+  "order": 40,
+  "readPaths": [
+    "."
+  ],
+  "writePaths": [
+    "."
+  ],
+  "outputPaths": [
+    "dist",
+    "build",
+    ".next",
+    "node_modules"
+  ],
+  "tempPath": ".agentguard\\tmp",
+  "tools": [
+    "fs.read",
+    "fs.list",
+    "fs.write",
+    "fs.delete",
+    "dotnet.build",
+    "dotnet.test",
+    "dotnet.run",
+    "python.run",
+    "python.unittest",
+    "shell.exec",
+    "agent.spawn",
+    "npm.run",
+    "deps.install",
+    "net.fetch"
+  ],
+  "allowNetwork": true,
+  "networkCategories": [
+    "package-registry",
+    "localhost"
+  ],
+  "allowInstallDependencies": true,
+  "allowSubagents": true,
+  "allowProductionRead": false,
+  "allowProductionWrite": false,
+  "maxTaskMinutes": 480,
+  "approvalRequired": [
+    "production-write",
+    "dependency-install",
+    "high-impact"
+  ],
+  "alwaysProtected": [
+    "Credential",
+    "SshKey",
+    "CloudCredential",
+    "BackupRecovery",
+    "BrowserData",
+    "ProductionDatabase",
+    "SigningMaterial",
+    "PrivateDocument"
+  ]
+}

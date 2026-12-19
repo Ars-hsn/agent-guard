@@ -1,0 +1,57 @@
+{
+  "id": "unity-dev",
+  "name": "Unity 游戏开发",
+  "nameEn": "Unity Game Development",
+  "description": "在日常开发基础上允许写入 Unity 的生成目录。Unity 批处理构建工具为模板占位，本版本运行器尚未实现。",
+  "order": 20,
+  "readPaths": [
+    "."
+  ],
+  "writePaths": [
+    "."
+  ],
+  "outputPaths": [
+    "Builds",
+    "Library",
+    "Temp",
+    "Logs",
+    "obj"
+  ],
+  "tempPath": ".agentguard\\tmp",
+  "tools": [
+    "fs.read",
+    "fs.list",
+    "fs.write",
+    "fs.delete",
+    "dotnet.build",
+    "dotnet.test",
+    "dotnet.run",
+    "python.run",
+    "python.unittest",
+    "shell.exec",
+    "agent.spawn",
+    "unity.batchmode"
+  ],
+  "allowNetwork": false,
+  "networkCategories": [],
+  "allowInstallDependencies": false,
+  "allowSubagents": true,
+  "allowProductionRead": false,
+  "allowProductionWrite": false,
+  "maxTaskMinutes": 720,
+  "approvalRequired": [
+    "production-write",
+    "dependency-install",
+    "high-impact"
+  ],
+  "alwaysProtected": [
+    "Credential",
+    "SshKey",
+    "CloudCredential",
+    "BackupRecovery",
+    "BrowserData",
+    "ProductionDatabase",
+    "SigningMaterial",
+    "PrivateDocument"
+  ]
+}

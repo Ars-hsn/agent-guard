@@ -1,0 +1,43 @@
+{
+  "id": "security-review",
+  "name": "安全审计",
+  "nameEn": "Security Review",
+  "description": "只读分析脱敏材料，结论写入 reports 目录。不联网，不接触任何凭据类资源。",
+  "order": 80,
+  "readPaths": [
+    "."
+  ],
+  "writePaths": [
+    "reports"
+  ],
+  "outputPaths": [],
+  "tempPath": ".agentguard\\tmp",
+  "tools": [
+    "fs.read",
+    "fs.list",
+    "fs.write",
+    "python.run"
+  ],
+  "allowNetwork": false,
+  "networkCategories": [],
+  "allowInstallDependencies": false,
+  "allowSubagents": true,
+  "allowProductionRead": false,
+  "allowProductionWrite": false,
+  "maxTaskMinutes": 240,
+  "approvalRequired": [
+    "production-write",
+    "dependency-install",
+    "high-impact"
+  ],
+  "alwaysProtected": [
+    "Credential",
+    "SshKey",
+    "CloudCredential",
+    "BackupRecovery",
+    "BrowserData",
+    "ProductionDatabase",
+    "SigningMaterial",
+    "PrivateDocument"
+  ]
+}

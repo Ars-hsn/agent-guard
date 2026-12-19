@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>AgentGuard.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\profiles\*.profile.json" LogicalName="AgentGuard.Core.profiles.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\profiles\protected-resources.json" LogicalName="AgentGuard.Core.profiles.protected-resources.json" />
+    <InternalsVisibleTo Include="AgentGuard.Tests" />
+  </ItemGroup>
+
+</Project>

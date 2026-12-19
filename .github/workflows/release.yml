@@ -1,0 +1,33 @@
+name: Release
+
+# 推送形如 v0.2.0 的标签时：打包并把 ZIP 上传到该标签的 GitHub Release。
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test
+        run: dotnet test tests/AgentGuard.Tests/AgentGuard.Tests.csproj -c Release --nologo --filter "Category!=OsBoundary"
+      - name: Package
+        shell: pwsh
+        run: ./scripts/package.ps1
+      - name: Upload to the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = Get-ChildItem releases -File | ForEach-Object FullName
+          gh release create "${{ github.ref_name }}" $files --title "Agent Guard ${{ github.ref_name }}" --notes-file CHANGELOG.md --verify-tag

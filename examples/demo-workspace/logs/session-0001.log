@@ -1,0 +1,5 @@
+2026-01-01T10:00:00Z INFO  demo session start (fictional log)
+2026-01-01T10:00:03Z INFO  chart loaded notes=812
+2026-01-01T10:02:41Z WARN  frame time spike 41ms
+2026-01-01T10:03:10Z INFO  result score=912340 combo=640
+2026-01-01T10:03:11Z ERROR leaderboard upload skipped: offline demo

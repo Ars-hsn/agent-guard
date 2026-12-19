@@ -1,0 +1,7 @@
+<Project>
+  <!-- 编译产物里不写入本机的源码路径（调试信息里的 .pdb 路径等），换成固定的中性路径。 -->
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+  </PropertyGroup>
+</Project>

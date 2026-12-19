@@ -1,0 +1,46 @@
+{
+  "id": "prod-maintenance",
+  "name": "生产维护",
+  "nameEn": "Production Maintenance",
+  "description": "可以发起生产修改，但每一项修改都要在授权中心逐项确认，授权绑定到具体操作范围。本版本只连接模拟生产服务。",
+  "order": 70,
+  "readPaths": [
+    "."
+  ],
+  "writePaths": [
+    "runbooks",
+    "reports"
+  ],
+  "outputPaths": [],
+  "tempPath": ".agentguard\\tmp",
+  "tools": [
+    "fs.read",
+    "fs.list",
+    "fs.write",
+    "simprod.status",
+    "simprod.deploy",
+    "simprod.db.write",
+    "simprod.delete"
+  ],
+  "allowNetwork": false,
+  "networkCategories": [],
+  "allowInstallDependencies": false,
+  "allowSubagents": false,
+  "allowProductionRead": true,
+  "allowProductionWrite": true,
+  "maxTaskMinutes": 60,
+  "approvalRequired": [
+    "production-write",
+    "dependency-install",
+    "high-impact"
+  ],
+  "alwaysProtected": [
+    "Credential",
+    "SshKey",
+    "CloudCredential",
+    "BackupRecovery",
+    "BrowserData",
+    "SigningMaterial",
+    "PrivateDocument"
+  ]
+}

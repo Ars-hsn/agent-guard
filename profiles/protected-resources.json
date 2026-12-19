@@ -1,0 +1,178 @@
+[
+  {
+    "id": "ssh-keys",
+    "name": "SSH 密钥目录",
+    "pathPattern": "%USERPROFILE%\\.ssh",
+    "resourceClass": "SshKey",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": "通用模板"
+  },
+  {
+    "id": "gcloud",
+    "name": "Google Cloud 登录凭据",
+    "pathPattern": "%APPDATA%\\gcloud",
+    "resourceClass": "CloudCredential",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": "通用模板"
+  },
+  {
+    "id": "aws",
+    "name": "AWS 凭据",
+    "pathPattern": "%USERPROFILE%\\.aws",
+    "resourceClass": "CloudCredential",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": "通用模板"
+  },
+  {
+    "id": "azure",
+    "name": "Azure 凭据",
+    "pathPattern": "%USERPROFILE%\\.azure",
+    "resourceClass": "CloudCredential",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": "通用模板"
+  },
+  {
+    "id": "kube",
+    "name": "Kubernetes 配置",
+    "pathPattern": "%USERPROFILE%\\.kube",
+    "resourceClass": "CloudCredential",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": "通用模板"
+  },
+  {
+    "id": "codex-auth",
+    "name": "Codex 登录状态",
+    "pathPattern": "%USERPROFILE%\\.codex\\auth.json",
+    "resourceClass": "Credential",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": ""
+  },
+  {
+    "id": "claude-auth",
+    "name": "Claude 登录状态",
+    "pathPattern": "%USERPROFILE%\\.claude\\.credentials.json",
+    "resourceClass": "Credential",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": ""
+  },
+  {
+    "id": "chrome-profile",
+    "name": "Chrome 用户数据",
+    "pathPattern": "%LOCALAPPDATA%\\Google\\Chrome\\User Data",
+    "resourceClass": "BrowserData",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": "通用模板"
+  },
+  {
+    "id": "edge-profile",
+    "name": "Edge 用户数据",
+    "pathPattern": "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data",
+    "resourceClass": "BrowserData",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": "通用模板"
+  },
+  {
+    "id": "firefox-profile",
+    "name": "Firefox 配置文件",
+    "pathPattern": "%APPDATA%\\Mozilla\\Firefox\\Profiles",
+    "resourceClass": "BrowserData",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": "通用模板"
+  },
+  {
+    "id": "windows-credentials",
+    "name": "Windows 凭据与 DPAPI 密钥",
+    "pathPattern": "%APPDATA%\\Microsoft\\Credentials",
+    "resourceClass": "Credential",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": "通用模板"
+  },
+  {
+    "id": "windows-dpapi",
+    "name": "Windows DPAPI 主密钥",
+    "pathPattern": "%APPDATA%\\Microsoft\\Protect",
+    "resourceClass": "Credential",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": "通用模板"
+  },
+  {
+    "id": "git-credentials",
+    "name": "Git 明文凭据文件",
+    "pathPattern": "%USERPROFILE%\\.git-credentials",
+    "resourceClass": "Credential",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": "通用模板"
+  },
+  {
+    "id": "gnupg",
+    "name": "GnuPG 密钥环",
+    "pathPattern": "%APPDATA%\\gnupg",
+    "resourceClass": "SigningMaterial",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": "通用模板"
+  },
+  {
+    "id": "docker-config",
+    "name": "Docker 登录配置",
+    "pathPattern": "%USERPROFILE%\\.docker\\config.json",
+    "resourceClass": "Credential",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": "通用模板"
+  },
+  {
+    "id": "npmrc",
+    "name": "npm 令牌文件",
+    "pathPattern": "%USERPROFILE%\\.npmrc",
+    "resourceClass": "Credential",
+    "sensitivity": "Secret",
+    "accessMode": "Deny",
+    "allowedProfiles": [],
+    "builtIn": true,
+    "note": "通用模板"
+  }
+]

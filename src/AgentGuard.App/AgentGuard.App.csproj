@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>AgentGuard</AssemblyName>
+    <RootNamespace>AgentGuard.App</RootNamespace>
+    <Version>0.2.0</Version>
+    <Product>Agent Guard</Product>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\policy-engine\AgentGuard.Core.csproj" />
+    <ProjectReference Include="..\..\runner\AgentGuard.Runner.csproj" />
+    <ProjectReference Include="..\..\integrations\AgentGuard.Integrations.csproj" />
+    <ProjectReference Include="..\..\security-lab\AgentGuard.Lab.csproj" />
+  </ItemGroup>
+
+</Project>

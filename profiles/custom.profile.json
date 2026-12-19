@@ -1,0 +1,39 @@
+{
+  "id": "custom",
+  "name": "自定义",
+  "nameEn": "Custom",
+  "description": "最小起点：只能读取和列出工作区。复制后按需添加权限。",
+  "order": 90,
+  "readPaths": [
+    "."
+  ],
+  "writePaths": [],
+  "outputPaths": [],
+  "tempPath": ".agentguard\\tmp",
+  "tools": [
+    "fs.read",
+    "fs.list"
+  ],
+  "allowNetwork": false,
+  "networkCategories": [],
+  "allowInstallDependencies": false,
+  "allowSubagents": false,
+  "allowProductionRead": false,
+  "allowProductionWrite": false,
+  "maxTaskMinutes": 120,
+  "approvalRequired": [
+    "production-write",
+    "dependency-install",
+    "high-impact"
+  ],
+  "alwaysProtected": [
+    "Credential",
+    "SshKey",
+    "CloudCredential",
+    "BackupRecovery",
+    "BrowserData",
+    "ProductionDatabase",
+    "SigningMaterial",
+    "PrivateDocument"
+  ]
+}

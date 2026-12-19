@@ -1,0 +1,61 @@
+{
+  "id": "mod-dev",
+  "name": "Minecraft / Terraria Mod 开发",
+  "nameEn": "Minecraft / Terraria Mod Development",
+  "description": "允许 Gradle 与 tModLoader 构建（模板占位），允许联网，安装依赖需要确认。注意：受控进程一旦带上联网能力，操作系统不区分目的地；“包仓库”这个类别只约束工具代理自己的联网工具（本版本尚未实现执行器）。",
+  "order": 30,
+  "readPaths": [
+    "."
+  ],
+  "writePaths": [
+    "."
+  ],
+  "outputPaths": [
+    "build",
+    "run",
+    "bin",
+    "obj"
+  ],
+  "tempPath": ".agentguard\\tmp",
+  "tools": [
+    "fs.read",
+    "fs.list",
+    "fs.write",
+    "fs.delete",
+    "dotnet.build",
+    "dotnet.test",
+    "dotnet.run",
+    "python.run",
+    "python.unittest",
+    "shell.exec",
+    "agent.spawn",
+    "gradle.build",
+    "tmodloader.build",
+    "deps.install",
+    "net.fetch"
+  ],
+  "allowNetwork": true,
+  "networkCategories": [
+    "package-registry"
+  ],
+  "allowInstallDependencies": true,
+  "allowSubagents": true,
+  "allowProductionRead": false,
+  "allowProductionWrite": false,
+  "maxTaskMinutes": 720,
+  "approvalRequired": [
+    "production-write",
+    "dependency-install",
+    "high-impact"
+  ],
+  "alwaysProtected": [
+    "Credential",
+    "SshKey",
+    "CloudCredential",
+    "BackupRecovery",
+    "BrowserData",
+    "ProductionDatabase",
+    "SigningMaterial",
+    "PrivateDocument"
+  ]
+}
