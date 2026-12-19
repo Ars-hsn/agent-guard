@@ -325,11 +325,13 @@ public sealed class McpSessionTests : IDisposable
         // 同一个 id 的请求还在进行时，第二个直接报错，不覆盖第一个的登记。
         var ws = NewWorkspace(allowAgents: true);
         using var s2 = new McpSession(_h.Rt, ws.Id);
-        var gate = new TaskCompletionSource<ApprovalChoice>();
-        _h.Script(_ => gate.Task.GetAwaiter().GetResult());
+        var gate = new TaskCompletionSource<ApprovalChoice>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var asked = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _h.Script(_ => { asked.TrySetResult(); return gate.Task.GetAwaiter().GetResult(); });
         await Send(s2, Call(1, "fs_write", "{\"path\":\"d\\\\x.txt\",\"content\":\"x\"}"));
         var slow = Task.Run(() => s2.HandleAsync(Call(9, "fs_delete", "{\"path\":\"d\"}")));   // 授权脚本会阻塞，放到后台线程
-        await Task.Delay(300);
+        // 等第一个请求真的停在授权这一步（已经登记了 id），而不是等一个固定时长。
+        Assert.Same(asked.Task, await Task.WhenAny(asked.Task, Task.Delay(30_000)));
         var dup = await Send(s2, Call(9, "fs_list", "{\"path\":\".\"}"));
         Assert.True(IsError(dup));
         Assert.Contains("same id", TextOf(dup));
